@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Samuel Ladino | Portafolio Profesional</title>
+
+<meta name="description" content="Portafolio personal de Samuel Ladino, aprendiz de Análisis y Desarrollo de Software del SENA.">
+
+<style>
+
+/* CONFIGURACIÓN GENERAL */
+
+:root {
+    --fondo: #080d18;
+    --panel: #111b2d;
+    --azul: #00d9ff;
+    --morado: #8b5cf6;
+    --blanco: #f1f5f9;
+    --gris: #a5b1c2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--blanco);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* BARRA DE NAVEGACIÓN */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #080d18ed;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #26354c;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--azul);
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--azul);
+}
+
+/* PRESENTACIÓN PRINCIPAL */
+
+.inicio {
+    min-height: 90vh;
+    padding: 90px 10%;
+    display: grid;
+    grid-template-columns: 1.4fr .8fr;
+    gap: 45px;
+    align-items: center;
+    background:
+    radial-gradient(circle at 80% 40%, #442b7950, transparent 35%);
+}
+
+.inicio-contenido {
+    animation: aparecer 1s ease forwards;
+}
+
+.etiqueta {
+    color: var(--azul);
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.inicio h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.inicio h1 span {
+    color: var(--azul);
+    text-shadow: 0 0 20px #00d9ff60;
+}
+
+.inicio h2 {
+    color: var(--morado);
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.inicio p {
+    color: var(--gris);
+    max-width: 650px;
+}
+
+/* FOTOGRAFÍA */
+
+.foto-contenedor {
+    width: 310px;
+    height: 390px;
+    justify-self: center;
+    padding: 5px;
+    border-radius: 25px;
+    background: linear-gradient(
+        135deg,
+        var(--azul),
+        var(--morado)
+    );
+    box-shadow: 0 0 35px #00d9ff55;
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.foto-contenedor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 21px;
+}
+
+/* BOTONES */
+
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.boton {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 8px;
+    background: var(--azul);
+    color: #08111d;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.boton:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #00d9ff80;
+}
+
+.boton-secundario {
+    background: transparent;
+    color: white;
+    border: 1px solid var(--azul);
+}
+
+/* SECCIONES */
+
+section {
+    padding: 85px 10%;
+}
+
+.titulo {
+    font-size: 34px;
+    color: var(--azul);
+    margin-bottom: 30px;
+}
+
+.descripcion {
+    color: var(--gris);
+    max-width: 800px;
+}
+
+/* SOBRE MÍ */
+
+.sobre {
+    background: #0c1422;
+}
+
+/* HABILIDADES Y PROYECTOS */
+
+.habilidades,
+.proyectos {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 23px;
+}
+
+.tarjeta {
+    background: var(--panel);
+    border: 1px solid #26354c;
+    padding: 28px;
+    border-radius: 13px;
+    transition: .35s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px);
+    border-color: var(--azul);
+    box-shadow: 0 10px 30px #00d9ff25;
+}
+
+.tarjeta h3 {
+    color: var(--azul);
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.tarjeta p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* ENLACES DE PROYECTOS */
+
+.proyectos .tarjeta {
+    display: flex;
+    flex-direction: column;
+}
+
+.enlace {
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 20px;
+    color: var(--azul);
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.enlace:hover {
+    color: white;
+    transform: translateX(5px);
+}
+
+/* CONTACTO */
+
+.contacto {
+    background: #0c1422;
+    text-align: center;
+}
+
+.contacto p {
+    color: var(--gris);
+    margin: 15px 0;
+}
+
+.contacto a {
+    color: var(--azul);
+    text-decoration: none;
+}
+
+.contacto a:hover {
+    text-decoration: underline;
+}
+
+.contacto-contenedor {
+    max-width: 650px;
+    margin: auto;
+    background: var(--panel);
+    padding: 30px;
+    border: 1px solid #26354c;
+    border-radius: 15px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--gris);
+    border-top: 1px solid #26354c;
+    font-size: 13px;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media(max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .inicio {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 70px 7%;
+    }
+
+    .inicio p {
+        margin: auto;
+    }
+
+    .foto-contenedor {
+        width: 245px;
+        height: 310px;
+        margin-top: 20px;
+    }
+
+    .botones {
+        justify-content: center;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+
+    .titulo {
+        font-size: 28px;
+    }
+}
+
+/* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENÚ -->
+
+<header>
+
+    <div class="logo">SAMUEL.DEV</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+</header>
+
+<main>
+
+<!-- PRESENTACIÓN -->
+
+<section class="inicio" id="inicio">
+
+    <div class="inicio-contenido">
+
+        <div class="etiqueta">
+            PORTAFOLIO PERSONAL
+        </div>
+
+        <h1>
+            Hola, soy<br>
+            <span>Samuel Ladino</span>
+        </h1>
+
+        <h2>
+            Aprendiz de Análisis y Desarrollo de Software
+        </h2>
+
+        <p>
+            Soy estudiante de ADSO en el SENA,
+            apasionado por la tecnología y el desarrollo
+            de software. Me caracterizo por ser una persona
+            responsable, dedicada y comprometida con mi
+            aprendizaje. Me gusta desarrollar soluciones
+            y adquirir nuevos conocimientos para crecer
+            profesionalmente.
+        </p>
+
+        <div class="botones">
+
+            <a href="#proyectos" class="boton">
+                Ver mis proyectos
+            </a>
+
+            <a href="#contacto"
+               class="boton boton-secundario">
+                Contactarme
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="foto-contenedor">
+
+        <img src="foto.webp"
+             alt="Fotografía profesional de Samuel Ladino">
+
+    </div>
+
+</section>
+
+<!-- SOBRE MÍ -->
+
+<section class="sobre" id="sobre-mi">
+
+    <h2 class="titulo">Sobre mí</h2>
+
+    <p class="descripcion">
+
+        Mi nombre es Samuel Andrés Ladino Valdés.
+        Soy aprendiz del programa de Análisis y Desarrollo
+        de Software del SENA.
+
+        Me interesa el desarrollo de aplicaciones,
+        la creación de páginas web y la programación.
+
+        Me considero una persona tranquila, dedicada,
+        respetuosa y dispuesta a aprender nuevas cosas.
+
+        Mi objetivo es fortalecer mis conocimientos,
+        adquirir experiencia y crecer profesionalmente
+        en el mundo del desarrollo de software.
+
+    </p>
+
+</section>
+
+<!-- HABILIDADES -->
+
+<section id="habilidades">
+
+    <h2 class="titulo">
+        Habilidades y conocimientos
+    </h2>
+
+    <div class="habilidades">
+
+        <div class="tarjeta">
+            <h3>HTML</h3>
+            <p>
+                Creación y estructuración de páginas web.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>CSS</h3>
+            <p>
+                Diseño, estilos y presentación de sitios web.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Python</h3>
+            <p>
+                Programación y desarrollo de proyectos.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Trabajo en equipo</h3>
+            <p>
+                Comunicación, respeto y colaboración.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Responsabilidad</h3>
+            <p>
+                Compromiso con las actividades y objetivos.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Aprendizaje continuo</h3>
+            <p>
+                Interés por aprender nuevas tecnologías.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROYECTOS -->
+
+<section class="sobre" id="proyectos">
+
+    <h2 class="titulo">Mis proyectos</h2>
+
+    <p class="descripcion" style="margin-bottom:30px">
+
+        Estos son algunos de mis trabajos y prácticas
+        desarrollados durante mi proceso de aprendizaje.
+
+    </p>
+
+    <div class="proyectos">
+
+        <div class="tarjeta">
+
+            <h3>01. Zona Fútbol</h3>
+
+            <p>
+                Página web enfocada en el mundo del fútbol,
+                con información y contenido deportivo.
+            </p>
+
+            <a class="enlace"
+               href="https://github.com/ladinovaldessamuelandres1018-stack/pagina-web"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Ver proyecto en GitHub →
+
+            </a>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <h3>02. Calculadora gráfica</h3>
+
+            <p>
+                Proyecto de calculadora desarrollado
+                como ejercicio práctico de programación
+                utilizando Python.
+            </p>
+
+            <a class="enlace"
+               href="https://github.com/ladinovaldessamuelandres1018-stack/calculadora.py"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Ver proyecto en GitHub →
+
+            </a>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <h3>03. Suit</h3>
+
+            <p>
+                Proyecto personal disponible en GitHub,
+                desarrollado durante mi proceso de
+                aprendizaje.
+            </p>
+
+            <a class="enlace"
+               href="https://github.com/ladinovaldessamuelandres1018-stack/suit"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Ver proyecto en GitHub →
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section class="contacto" id="contacto">
+
+    <h2 class="titulo">Contacto</h2>
+
+    <div class="contacto-contenedor">
+
+        <p>
+            ¿Te interesa conocer más sobre mi trabajo?
+        </p>
+
+        <p>
+            Estoy interesado en oportunidades de aprendizaje
+            y crecimiento profesional.
+        </p>
+
+        <p>
+            <strong>Correo electrónico:</strong><br>
+
+            <a href="mailto:samjelladino@gmail.com">
+                samjelladino@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <strong>Teléfono:</strong><br>
+
+            <a href="tel:+573054664336">
+                +57 305 466 4336
+            </a>
+        </p>
+
+        <p>
+            <strong>LinkedIn:</strong><br>
+
+            <a href="https://www.linkedin.com/in/samuel-ladino-22242142b/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Mi perfil profesional
+
+            </a>
+        </p>
+
+        <p>
+            <strong>GitHub:</strong><br>
+
+            <a href="https://github.com/ladinovaldessamuelandres1018-stack"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Mi perfil de GitHub
+
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+
+    <p>
+        © 2026 Samuel Andrés Ladino Valdés.
+    </p>
+
+    <p>
+        Desarrollador de software en formación.
+    </p>
+
+</footer>
+
+</body>
+</html>
